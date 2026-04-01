@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Patel — Network Engineer & DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #0066ff;
+    --green: #00ff88;
+    --amber: #ffaa00;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* grid texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,14,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--muted); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 56px;
+  }
+
+  .hero-inner {
+    padding: 5rem 0 4rem;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title-accent { color: var(--accent); }
+
+  .hero-subtitle {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .hero-subtitle .typing::after {
+    content: '|';
+    animation: blink 1s infinite;
+    color: var(--accent);
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #94a3b8;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .badge-blue { border-color: var(--accent2); color: var(--accent2); }
+  .badge-cyan { border-color: var(--accent); color: var(--accent); }
+  .badge-green { border-color: var(--green); color: var(--green); }
+  .badge-amber { border-color: var(--amber); color: var(--amber); }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 24px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    display: inline-block;
+    border-radius: 2px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #33ddff; }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* SECTION COMMON */
+  .section-header {
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .section-line {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin-top: 12px;
+  }
+
+  /* SKILLS */
+  #skills { padding: 6rem 0; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-category:hover { border-color: var(--accent); }
+
+  .skill-cat-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: #94a3b8;
+  }
+
+  /* EXPERIENCE */
+  #experience { padding: 6rem 0; background: var(--surface); }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    padding-left: 2rem;
+    padding-bottom: 2.5rem;
+    position: relative;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px rgba(0,212,255,0.5);
+  }
+  .timeline-dot.inactive { background: var(--muted); box-shadow: none; }
+
+  .timeline-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .timeline-role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .timeline-company {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .timeline-points li {
+    font-size: 13px;
+    color: #94a3b8;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .timeline-points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* PROJECTS */
+  #projects { padding: 6rem 0; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-icon {
+    font-size: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-name {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 2px;
+    color: var(--accent);
+  }
+
+  /* EDUCATION */
+  #education { padding: 6rem 0; background: var(--surface); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-school {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .edu-degree {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .edu-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .edu-gpa {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 10px;
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.25);
+    border-radius: 2px;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-honors {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .edu-honors span { color: var(--amber); }
+
+  /* CERTS */
+  #certs { padding: 4rem 0; }
+
+  .certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+
+  .cert-icon { font-size: 20px; }
+  .cert-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .cert-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .cert-status.scheduled { color: var(--amber); }
+  .cert-status.progress { color: var(--accent); }
+
+  /* CONTACT */
+  #contact { padding: 6rem 0; text-align: center; }
+
+  .contact-inner {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .contact-title {
+    font-family: var(--mono);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .contact-desc {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 14px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .hero-stat-row { gap: 1.5rem; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">yash<span>@patel</span>:~$</div>
+  <ul>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-tag">Network Engineer → DevOps & Cloud</div>
+      <h1>Yash <span class="hero-title-accent">Patel</span></h1>
+      <div class="hero-subtitle">
+        <span class="typing">IT Analyst · Network Infrastructure · Azure · Automation</span>
+      </div>
+      <p class="hero-desc">
+        IT professional with 5+ years building and securing enterprise networks across Microsoft 365, Azure AD, and multi-site infrastructure. Currently working at ARTA and advancing toward cloud-native DevOps engineering. 4.0 GPA · Dean's Honor Roll × 4.
+      </p>
+      <div class="hero-badges">
+        <span class="badge badge-cyan">Azure AD / Entra ID</span>
+        <span class="badge badge-blue">Microsoft 365</span>
+        <span class="badge badge-green">Network Automation</span>
+        <span class="badge badge-cyan">Cisco / Fortinet</span>
+        <span class="badge badge-amber">CCNA 2026</span>
+        <span class="badge badge-blue">Python · Ansible</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/yashpatel-networking/" class="btn btn-ghost" target="_blank">LinkedIn Profile</a>
+      </div>
+      <div class="hero-stat-row">
+        <div class="stat-item">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">150+</div>
+          <div class="stat-label">Users Supported</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60%</div>
+          <div class="stat-label">Config Time Saved</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.0</div>
+          <div class="stat-label">GPA @ NAIT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">// capabilities</div>
+      <div class="section-title">Skills & Tech Stack</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category fade-in">
+        <div class="skill-cat-title">☁ Cloud & Identity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Azure</span>
+          <span class="skill-tag">Azure AD / Entra ID</span>
+          <span class="skill-tag">Microsoft 365</span>
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">Group Policy</span>
+          <span class="skill-tag">Exchange / Teams</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-title">🌐 Networking</div>
+        <div class="skill-tags">
+          <span class="skill-tag">VLANs & Routing</span>
+          <span class="skill-tag">LAN / WAN</span>
+          <span class="skill-tag">Wi-Fi</span>
+          <span class="skill-tag">DNS / DHCP / VPN</span>
+          <span class="skill-tag">Fortinet</span>
+          <span class="skill-tag">Palo Alto</span>
+          <span class="skill-tag">Cisco</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-title">⚙ Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Ansible</span>
+          <span class="skill-tag">Netmiko</span>
+          <span class="skill-tag">Restconf / Netconf</span>
+          <span class="skill-tag">Jinja2</span>
+          <span class="skill-tag">PowerShell</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-title">🛡 Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Metasploit</span>
+          <span class="skill-tag">Nessus</span>
+          <span class="skill-tag">Suricata IDS</span>
+          <span class="skill-tag">GFI LANguard</span>
+          <span class="skill-tag">Firewall Policies</span>
+          <span class="skill-tag">IPS Monitoring</span>
+          <span class="skill-tag">CTF</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-title">📊 Monitoring</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PRTG</span>
+          <span class="skill-tag">Auvik</span>
+          <span class="skill-tag">Syslog</span>
+          <span class="skill-tag">Trend Analysis</span>
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">Help Desk (Tier 1/2)</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-title">🔧 Infrastructure</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Virtualization</span>
+          <span class="skill-tag">Backup & Storage</span>
+          <span class="skill-tag">NVIDIA Morpheus</span>
+          <span class="skill-tag">AAA / RADIUS</span>
+          <span class="skill-tag">Disaster Recovery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">// career</div>
+      <div class="section-title">Experience</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">Sep 2025 – Present · Edmonton, AB · On-site</div>
+        <div class="timeline-role">Technical Support Analyst — Systems, Azure & Network</div>
+        <div class="timeline-company">Alberta Retired Teachers' Association (ARTA)</div>
+        <ul class="timeline-points">
+          <li>Deliver Tier 1/2 incident management for 150+ users across Windows Server, Microsoft 365, Exchange, Teams, DNS, DHCP, VPN — maintaining 95%+ SLA compliance</li>
+          <li>Administer Active Directory and Entra ID: provisioning, Group Policy, permissions, secure onboarding/offboarding</li>
+          <li>Reduced average resolution time 25% through root cause analysis and knowledge base documentation</li>
+          <li>Author technical documentation that improved first-call resolution rates</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">Aug 2024 – Mar 2026 · Remote · Freelance</div>
+        <div class="timeline-role">Network Administrator (Freelance Consultant)</div>
+        <div class="timeline-company">Everal Pharma</div>
+        <ul class="timeline-points">
+          <li>Designed and deployed VLAN segmentation, routing, Wi-Fi, and firewall policies across office/warehouse sites — achieving 99.5% uptime via PRTG/Auvik proactive monitoring</li>
+          <li>Administered Microsoft 365, backup technologies, and storage; reduced new staff onboarding time 30% with network SOPs</li>
+          <li>Managed multi-priority ticket queues and coordinated stakeholders on security requirements</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot inactive"></div>
+        <div class="timeline-meta">May 2025 – Aug 2025 · Edmonton, AB · Hybrid · Internship</div>
+        <div class="timeline-role">Network Operations / BI Analyst</div>
+        <div class="timeline-company">Canadian National Railway (CN)</div>
+        <ul class="timeline-points">
+          <li>Supported high-availability enterprise operations through cross-functional troubleshooting and SQL-based analytical reporting</li>
+          <li>Built and maintained dashboards to support decision-making in an SLA-driven environment</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot inactive"></div>
+        <div class="timeline-meta">Feb 2021 – May 2022 · Prince Albert, SK · Hybrid</div>
+        <div class="timeline-role">IT Support Technician</div>
+        <div class="timeline-company">Thorpe Industries</div>
+        <ul class="timeline-points">
+          <li>Provided first-level technical support resolving hardware, software, email, and network connectivity issues</li>
+          <li>Reduced repeat incidents 20% through knowledge base contributions, user training, and proactive follow-up</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">// portfolio</div>
+      <div class="section-title">Key Projects</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-icon">🔐</div>
+        <div class="project-name">Enterprise Network Security</div>
+        <div class="project-desc">Multi-site firewall deployment with VLAN segmentation, DNS filtering, IPS monitoring, and Group Policy enforcement across simulated enterprise infrastructure.</div>
+        <div class="project-tools">
+          <span class="tool-tag">Fortinet</span>
+          <span class="tool-tag">Palo Alto</span>
+          <span class="tool-tag">VLAN</span>
+          <span class="tool-tag">GPO</span>
+          <span class="tool-tag">IPS</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-icon">🤖</div>
+        <div class="project-name">Python Network Automation</div>
+        <div class="project-desc">Automated network config and monitoring across a 13-device topology. Reduced configuration time 60% with IP config, routing, convergence testing, and spreadsheet export.</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">Netmiko</span>
+          <span class="tool-tag">Restconf</span>
+          <span class="tool-tag">Netconf</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-icon">📡</div>
+        <div class="project-name">Network Automation with Ansible</div>
+        <div class="project-desc">Developed Ansible playbooks with Jinja2 templates to automate router configurations, reducing manual workload and ensuring consistency across devices.</div>
+        <div class="project-tools">
+          <span class="tool-tag">Ansible</span>
+          <span class="tool-tag">Jinja2</span>
+          <span class="tool-tag">YAML</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-icon">🔑</div>
+        <div class="project-name">AAA Authentication Deployment</div>
+        <div class="project-desc">Implemented centralized AAA authentication with Active Directory, multi-level security groups, and failover mechanisms for corporate network access control.</div>
+        <div class="project-tools">
+          <span class="tool-tag">AAA</span>
+          <span class="tool-tag">Active Directory</span>
+          <span class="tool-tag">RADIUS</span>
+          <span class="tool-tag">CLI</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-icon">🧠</div>
+        <div class="project-name">NVIDIA Morpheus Misconfiguration Detection</div>
+        <div class="project-desc">Leveraged NVIDIA Morpheus to detect and resolve system misconfigurations, producing security reports and mitigation strategies to improve system resilience.</div>
+        <div class="project-tools">
+          <span class="tool-tag">NVIDIA Morpheus</span>
+          <span class="tool-tag">Vulnerability Mgmt</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-icon">🎯</div>
+        <div class="project-name">Penetration Testing Framework</div>
+        <div class="project-desc">Conducted internal/external pen-testing simulations to evaluate organizational security posture. Provided actionable vulnerability reports.</div>
+        <div class="project-tools">
+          <span class="tool-tag">Metasploit</span>
+          <span class="tool-tag">Nessus</span>
+          <span class="tool-tag">GFI LANguard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">// background</div>
+      <div class="section-title">Education</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <div class="edu-school">NAIT — Northern Alberta Institute of Technology</div>
+        <div class="edu-degree">Bachelor of Applied Information and System Technology</div>
+        <div class="edu-period">Sep 2024 – Jan 2026 · Edmonton, AB</div>
+        <div class="edu-gpa">GPA: 4.0 / 4.0</div>
+        <div class="edu-honors"><span>🏅 Dean's Honor Roll</span> — Fall 2024, Winter 2025, Summer 2025, Fall 2025</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-school">Seneca Polytechnic</div>
+        <div class="edu-degree">Diploma — Computer Systems Networking & Telecommunications</div>
+        <div class="edu-period">Apr 2019 – Jan 2021</div>
+        <div class="edu-gpa">GPA: 3.95 / 4.0</div>
+        <div class="edu-honors">Networking Club Member · Peer Tutor (LAN/WAN, Python scripting)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">// credentials</div>
+      <div class="section-title">Certifications</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-row">
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🟡</div>
+        <div>
+          <div class="cert-name">CCNA — Cisco Certified Network Associate</div>
+          <div class="cert-status scheduled">Scheduled · Mar 2026</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🔵</div>
+        <div>
+          <div class="cert-name">Microsoft Azure Fundamentals</div>
+          <div class="cert-status progress">In Progress</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🐍</div>
+        <div>
+          <div class="cert-name">Python for Network Automation</div>
+          <div class="cert-status progress">In Progress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner fade-in">
+      <div class="section-tag" style="text-align:center; margin-bottom:0.5rem;">// reach out</div>
+      <div class="contact-title">Let's Connect</div>
+      <p class="contact-desc">Open to DevOps, Cloud Engineering, and Network Engineering opportunities in Alberta and beyond. Currently located in Edmonton, AB.</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/yashpatel-networking" class="btn btn-primary" target="_blank">LinkedIn</a>
+        <a href="mailto:yashp1462000@email.com" class="btn btn-ghost">Email</a>
+        <a href="#" class="btn btn-ghost">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>built by yash patel · network engineer · edmonton, ab · 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
