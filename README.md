@@ -16,8 +16,8 @@ before anything changes, and a human reviewing anything that touches production.
 
 - [**Orrery**](https://github.com/Charlie-Netdevops/orrery): a lightweight, one-container,
   self-hosted AI chat with voice and vision. MIT licensed.
-- [**bumblebee #97**](https://github.com/perplexityai/bumblebee/pull/97): makes npm lockfile
-  scans read `hasInstallScript`, so packages with install hooks are no longer reported as having none.
+- [**bumblebee #97**](https://github.com/perplexityai/bumblebee/pull/97) (open PR): proposes a fix so
+  npm lockfile scans read `hasInstallScript` and stop reporting packages with install hooks as having none.
 - [**node-hostcheck**](https://github.com/Charlie-Netdevops/node-hostcheck) and
   [**php2shell-hostcheck**](https://github.com/Charlie-Netdevops/php2shell-hostcheck):
   read-only server checks for recent Node.js and PHP security issues.
