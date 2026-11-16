@@ -23,9 +23,6 @@ before anything changes, and a human reviewing anything that touches production.
   read-only server checks for recent Node.js and PHP security issues.
 
 ## Currently
-
-- Open pull request to [perplexityai/bumblebee](https://github.com/perplexityai/bumblebee/pull/97),
-  a supply-chain exposure scanner, fixing how npm install scripts are detected.
 - Preparing cybersecurity write-ups and content. Coming soon.
 
 ## Tech stack
